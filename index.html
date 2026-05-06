@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paulo's Automotive — Repco Authorised Car Service Shepparton</title>
+<meta name="description" content="Paulo's Automotive — Repco Authorised car service in Shepparton. Honest mechanics, transparent quotes & emergency repairs. Call (03) 5821 1066.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#1A1A2E;
+  --secondary:#C8102E;
+  --accent:#F5A623;
+  --neutral:#F2F2F0;
+  --ink:#0F0F1E;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--neutral);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4,.display{font-family:'Barlow Condensed',sans-serif;font-weight:800;line-height:1.05;letter-spacing:-0.01em;text-transform:uppercase}
+
+/* Road-line motif - reusable diagonal stripes */
+.road-stripe{
+  height:24px;
+  background-image:repeating-linear-gradient(115deg, var(--accent) 0 40px, transparent 40px 70px, var(--primary) 70px 110px, transparent 110px 140px);
+  width:100%;
+}
+.road-stripe-thin{
+  height:8px;
+  background-image:repeating-linear-gradient(115deg, var(--accent) 0 24px, transparent 24px 44px);
+}
+
+/* NAV */
+nav.topnav{
+  position:sticky;top:0;z-index:1000;
+  background:var(--primary);
+  border-bottom:3px solid var(--accent);
+}
+.nav-wrap{max-width:1400px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.brand-mark{
+  width:46px;height:46px;background:var(--secondary);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.brand-mark::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,var(--accent) 0 6px,transparent 6px 14px);opacity:.5}
+.brand-mark i{color:#fff;font-size:20px;position:relative;z-index:1}
+.brand-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.03em;line-height:1}
+.brand-text small{display:block;font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.15em;margin-top:3px}
+.nav-links{display:flex;gap:6px;align-items:center;list-style:none}
+.nav-links a{color:#fff;text-decoration:none;padding:12px 16px;font-weight:500;font-size:14px;letter-spacing:.04em;text-transform:uppercase;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:600;position:relative}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:var(--secondary);color:#fff !important;padding:12px 22px !important;border:2px solid var(--secondary)}
+.nav-cta:hover{background:var(--accent);border-color:var(--accent);color:var(--primary) !important}
+.hamburger{display:none;background:none;border:none;color:#fff;font-size:26px;cursor:pointer;width:48px;height:48px}
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:92vh;
+  background:
+    radial-gradient(circle at 18% 25%, rgba(200,16,46,.85) 0%, rgba(200,16,46,0) 45%),
+    radial-gradient(circle at 82% 78%, rgba(245,166,35,.55) 0%, rgba(245,166,35,0) 50%),
+    radial-gradient(ellipse at 50% 50%, #2a1f3d 0%, #1A1A2E 70%);
+  color:#fff;
+  display:flex;align-items:center;
+  padding:80px 32px 120px;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:repeating-linear-gradient(115deg, rgba(245,166,35,.06) 0 80px, transparent 80px 160px);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;left:-10%;bottom:-30px;width:120%;height:80px;
+  background-image:repeating-linear-gradient(115deg, var(--accent) 0 60px, transparent 60px 100px, var(--secondary) 100px 160px, transparent 160px 200px);
+  transform:rotate(-1deg);
+}
+.hero-grid{max-width:1400px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:center;position:relative;z-index:2}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;background:rgba(245,166,35,.15);border:1px solid var(--accent);color:var(--accent);padding:8px 16px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.18em;font-size:13px;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-size:clamp(2.4rem,6vw,5.2rem);margin-bottom:24px;text-shadow:0 4px 30px rgba(0,0,0,.3)}
+.hero h1 .accent-word{color:var(--accent);position:relative;display:inline-block}
+.hero h1 .accent-word::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:repeating-linear-gradient(115deg,var(--accent) 0 14px,transparent 14px 22px)}
+.hero p.lead{font-size:clamp(1rem,1.4vw,1.2rem);max-width:640px;color:rgba(255,255,255,.88);margin-bottom:36px;font-weight:300}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:18px 32px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;font-size:17px;
+  text-decoration:none;border:none;cursor:pointer;
+  min-height:48px;
+  position:relative;
+  transition:transform .2s, background .2s;
+}
+.btn-primary{background:var(--secondary);color:#fff}
+.btn-primary:hover{background:var(--accent);color:var(--primary);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid #fff}
+.btn-ghost:hover{background:#fff;color:var(--primary)}
+.btn-accent{background:var(--accent);color:var(--primary)}
+.btn-accent:hover{background:#fff;color:var(--primary)}
+.btn-dark{background:var(--primary);color:#fff}
+.btn-dark:hover{background:var(--secondary)}
+
+/* Hero side card */
+.hero-card{
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.12);
+  padding:36px 32px;
+  position:relative;
+}
+.hero-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:6px;background:repeating-linear-gradient(115deg,var(--accent) 0 18px,transparent 18px 30px)}
+.hero-card h3{font-size:1.6rem;color:var(--accent);margin-bottom:16px}
+.hero-card .phone-display{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2.2rem;color:#fff;text-decoration:none;display:block;margin-bottom:8px}
+.hero-card .phone-display:hover{color:var(--accent)}
+.hero-card ul{list-style:none;margin-top:20px}
+.hero-card li{padding:10px 0;border-top:1px dashed rgba(255,255,255,.18);display:flex;gap:12px;align-items:center;font-size:14px}
+.hero-card li i{color:var(--accent);width:20px}
+
+/* SELLING POINTS */
+.selling{
+  background:var(--primary);
+  color:#fff;
+  padding:90px 32px;
+  position:relative;
+}
+.section-head{max-width:1400px;margin:0 auto 60px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.kicker{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.22em;font-size:13px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:48px;height:4px;background:repeating-linear-gradient(115deg,var(--accent) 0 10px,transparent 10px 18px)}
+.section-head h2{font-size:clamp(2rem,4vw,3.4rem);max-width:680px}
+.selling .section-head h2{color:#fff}
+.sp-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid rgba(255,255,255,.1)}
+.sp-item{
+  padding:40px 32px;
+  border-right:1px solid rgba(255,255,255,.1);
+  position:relative;
+}
+.sp-item:last-child{border-right:none}
+.sp-item::before{content:"";position:absolute;left:0;top:0;width:0;height:4px;background:var(--accent);transition:width .4s}
+.sp-item:hover::before{width:100%}
+.sp-icon{
+  width:62px;height:62px;background:var(--secondary);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:22px;color:#fff;font-size:24px;
+  position:relative;
+}
+.sp-icon::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(245,166,35,.5) 0 4px,transparent 4px 10px);mix-blend-mode:overlay}
+.sp-item h3{font-size:1.4rem;color:var(--accent);margin-bottom:12px}
+.sp-item p{font-size:14px;color:rgba(255,255,255,.78);font-weight:300}
+
+/* ABOUT */
+.about{
+  padding:110px 32px;
+  background:var(--neutral);
+  position:relative;
+}
+.about-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-visual{position:relative;aspect-ratio:4/5;background:linear-gradient(135deg,var(--primary) 0%,#2a1f3d 60%,var(--secondary) 100%);overflow:hidden}
+.about-visual::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,rgba(245,166,35,.18) 0 30px,transparent 30px 60px)}
+.about-visual::after{content:"";position:absolute;right:-40px;bottom:60px;width:60%;height:80px;background:repeating-linear-gradient(115deg,var(--accent) 0 30px,transparent 30px 50px);transform:rotate(-8deg)}
+.about-visual .badge{position:absolute;top:30px;left:30px;background:var(--accent);color:var(--primary);padding:14px 20px;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.about-visual .badge i{margin-right:8px}
+.about-visual .big-mark{position:absolute;bottom:30px;left:30px;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(3rem,7vw,5.5rem);line-height:.85;text-transform:uppercase}
+.about-visual .big-mark span{color:var(--accent)}
+.about h2{font-size:clamp(2rem,3.6vw,3.2rem);margin-bottom:28px;color:var(--primary)}
+.about p{font-size:1.05rem;margin-bottom:36px;color:#333}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:3px solid var(--primary)}
+.stat{padding:24px 16px 0;border-right:1px solid rgba(0,0,0,.1)}
+.stat:last-child{border-right:none}
+.stat .num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2rem,4vw,3rem);color:var(--secondary);line-height:1}
+.stat .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-top:6px;color:var(--primary)}
+
+/* SERVICES */
+.services{background:var(--primary);color:#fff;padding:0}
+.services-inner{max-width:1400px;margin:0 auto;padding:100px 32px}
+.services .kicker{color:var(--accent)}
+.services h2{color:#fff}
+.svc-list{display:flex;flex-direction:column;gap:0;margin-top:50px;border-top:1px solid rgba(255,255,255,.15)}
+.svc-row{
+  display:grid;grid-template-columns:80px 1fr auto;
+  gap:40px;align-items:center;
+  padding:36px 0;
+  border-bottom:1px solid rgba(255,255,255,.15);
+  position:relative;
+  transition:padding .3s;
+}
+.svc-row:hover{padding-left:20px}
+.svc-row:hover .svc-num{color:var(--accent)}
+.svc-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3rem;color:rgba(255,255,255,.25);line-height:1;transition:color .3s}
+.svc-content h3{font-size:1.7rem;color:#fff;margin-bottom:8px}
+.svc-content p{color:rgba(255,255,255,.75);max-width:780px;font-size:15px}
+.svc-arrow{
+  width:54px;height:54px;border:2px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--accent);font-size:18px;
+  transition:background .3s,color .3s;
+}
+.svc-row:hover .svc-arrow{background:var(--accent);color:var(--primary)}
+
+/* TESTIMONIALS */
+.testimonials{
+  padding:110px 32px;
+  background:linear-gradient(180deg,var(--neutral) 0%,#e8e8e6 100%);
+  position:relative;
+}
+.test-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.test-card{
+  background:#fff;
+  padding:40px 34px;
+  position:relative;
+  border-top:6px solid var(--secondary);
+  box-shadow:0 8px 30px rgba(26,26,46,.08);
+}
+.test-card::before{
+  content:"";position:absolute;top:-6px;right:0;width:50%;height:6px;
+  background:repeating-linear-gradient(115deg,var(--accent) 0 12px,transparent 12px 22px);
+}
+.test-card i.quote-mark{font-size:32px;color:var(--accent);margin-bottom:16px;display:block}
+.test-stars{color:var(--accent);font-size:14px;margin-bottom:14px;letter-spacing:3px}
+.test-card blockquote{font-style:italic;color:#333;margin-bottom:24px;font-size:15px;line-height:1.7}
+.test-author{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:var(--primary);text-transform:uppercase;letter-spacing:.04em;border-top:2px solid var(--neutral);padding-top:14px}
+.test-author small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:12px;color:#888;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+
+/* PROCESS */
+.process{background:var(--secondary);color:#fff;padding:110px 32px;position:relative;overflow:hidden}
+.process::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,rgba(0,0,0,.08) 0 60px,transparent 60px 120px);pointer-events:none}
+.process .kicker{color:#fff}
+.process .kicker::before{background:repeating-linear-gradient(115deg,#fff 0 10px,transparent 10px 18px)}
+.process h2{color:#fff}
+.process-grid{max-width:1400px;margin:50px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;z-index:1}
+.proc-step{
+  padding:36px 28px;
+  background:rgba(0,0,0,.15);
+  border-right:1px solid rgba(255,255,255,.15);
+  position:relative;
+}
+.proc-step:last-child{border-right:none}
+.proc-num{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:4.5rem;color:var(--accent);line-height:.9;
+  display:block;margin-bottom:14px;
+  position:relative;
+}
+.proc-num::after{content:"";display:block;width:50px;height:5px;background:#fff;margin-top:10px}
+.proc-step h3{font-size:1.5rem;color:#fff;margin-bottom:10px}
+.proc-step p{color:rgba(255,255,255,.85);font-size:14px}
+
+/* FAQ */
+.faq{padding:110px 32px;background:var(--neutral)}
+.faq-wrap{max-width:980px;margin:0 auto}
+.faq-list{margin-top:40px}
+.faq-item{
+  background:#fff;
+  margin-bottom:14px;
+  border-left:5px solid var(--primary);
+  transition:border-color .3s;
+}
+.faq-item.open{border-left-color:var(--accent)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.25rem;text-transform:uppercase;letter-spacing:.02em;
+  color:var(--primary);min-height:48px;
+}
+.faq-q .ico{
+  width:36px;height:36px;background:var(--primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .3s,background .3s;
+}
+.faq-item.open .faq-q .ico{background:var(--accent);color:var(--primary);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a-inner{padding:0 28px 26px;color:#444;font-size:15px;line-height:1.7}
+
+/* HOURS / LOCATION */
+.hours-loc{padding:110px 32px;background:var(--primary);color:#fff}
+.hl-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:60px}
+.hl-grid .kicker{color:var(--accent)}
+.hl-grid h2{color:#fff;font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:24px}
+.hours-list{list-style:none;margin-top:24px;border-top:2px solid rgba(255,255,255,.15)}
+.hours-list li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.hours-list li.closed{color:rgba(255,255,255,.5)}
+.hours-list li .day{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.hours-list li .hrs{color:var(--accent);font-weight:600}
+.hours-list li.closed .hrs{color:rgba(255,255,255,.4)}
+.addr-block{margin-top:30px;padding:24px;background:rgba(245,166,35,.1);border-left:4px solid var(--accent)}
+.addr-block h4{font-size:1.2rem;color:var(--accent);margin-bottom:8px}
+.map-wrap{position:relative;aspect-ratio:4/5;width:100%;background:#000;border:4px solid var(--accent)}
+.map-wrap iframe{width:100%;height:100%;border:0;display:block;filter:contrast(1.05)}
+
+/* CONTACT */
+.contact{padding:110px 32px;background:var(--neutral);position:relative}
+.contact-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.contact h2{font-size:clamp(2rem,3.6vw,3.2rem);color:var(--primary);margin-bottom:24px}
+.contact-card{
+  background:var(--primary);color:#fff;
+  padding:50px 40px;
+  position:relative;
+}
+.contact-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:8px;background:repeating-linear-gradient(115deg,var(--accent) 0 20px,transparent 20px 36px,var(--secondary) 36px 56px,transparent 56px 72px)}
+.contact-card h3{color:var(--accent);font-size:1.8rem;margin-bottom:8px}
+.big-phone{
+  display:flex;align-items:center;gap:16px;
+  text-decoration:none;color:#fff;
+  padding:24px 0;margin:20px 0;
+  border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2);
+}
+.big-phone i{font-size:30px;color:var(--accent);width:50px;height:50px;background:rgba(245,166,35,.15);display:flex;align-items:center;justify-content:center}
+.big-phone .num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2.1rem;line-height:1}
+.big-phone .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.contact-form{background:#fff;padding:40px;border-top:6px solid var(--secondary)}
+.contact-form h3{font-size:1.6rem;color:var(--primary);margin-bottom:8px}
+.contact-form p{color:#666;font-size:14px;margin-bottom:20px}
+.field{margin-bottom:18px}
+.field label{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--primary);margin-bottom:6px}
+.field input,.field textarea{
+  width:100%;padding:14px 16px;border:1.5px solid #ddd;background:#fafafa;
+  font-family:'Inter',sans-serif;font-size:15px;color:var(--primary);
+  min-height:48px;
+}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+
+/* FOOTER */
+footer{background:#0a0a18;color:rgba(255,255,255,.7);padding:60px 32px 30px;border-top:6px solid var(--accent)}
+.foot-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer h5{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-size:1rem;margin-bottom:16px}
+footer ul{list-style:none}
+footer li{margin-bottom:8px;font-size:14px}
+footer a{color:rgba(255,255,255,.7);text-decoration:none}
+footer a:hover{color:var(--accent)}
+.foot-brand{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.foot-brand .brand-mark{width:50px;height:50px}
+.foot-brand .brand-text{color:#fff;font-size:24px}
+.copyright{max-width:1400px;margin:30px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:rgba(255,255,255,.5)}
+
+/* RESPONSIVE */
+@media (max-width:980px){
+  .hero-grid,.about-grid,.hl-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .sp-grid{grid-template-columns:repeat(2,1fr)}
+  .sp-item{border-right:1px solid rgba(255,255,255,.1) !important;border-bottom:1px solid rgba(255,255,255,.1)}
+  .sp-item:nth-child(2n){border-right:none !important}
+  .test-grid{grid-template-columns:1fr;max-width:560px}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+  .proc-step{border-bottom:1px solid rgba(255,255,255,.15)}
+  .proc-step:nth-child(2n){border-right:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .map-wrap{aspect-ratio:16/12}
+  .about-visual{aspect-ratio:16/12}
+}
+@media (max-width:768px){
+  .nav-links{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:var(--primary);flex-direction:column;padding:16px;gap:0;
+    border-top:2px solid var(--accent);
+  }
+  .nav-links.open{display:flex}
+  .nav-links li{width:100%}
+  .nav-links a{display:block;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08);width:100%}
+  .hamburger{display:flex;align-items:center;justify-content:center}
+  .nav-wrap{padding:14px 20px}
+  section,.selling,.about,.testimonials,.process,.faq,.hours-loc,.contact{padding-left:20px;padding-right:20px}
+  .services-inner{padding-left:20px;padding-right:20px}
+  .hero{padding:60px 20px 100px;min-height:auto}
+  .svc-row{grid-template-columns:60px 1fr;gap:20px;padding:28px 0}
+  .svc-arrow{display:none}
+  .svc-num{font-size:2.2rem}
+}
+@media (max-width:480px){
+  .sp-grid{grid-template-columns:1fr}
+  .sp-item{border-right:none !important}
+  .process-grid{grid-template-columns:1fr}
+  .proc-step{border-right:none}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .stat{padding:18px 8px 0}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-card{padding:28px 22px}
+  .hero-card .phone-display{font-size:1.7rem}
+  .big-phone .num{font-size:1.6rem}
+  .contact-card,.contact-form{padding:30px 22px}
+  .hero-ctas{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-wrap">
+    <a href="#" class="brand">
+      <div class="brand-mark"><i class="fa-solid fa-wrench"></i></div>
+      <div class="brand-text">Paulo's Automotive<small>Repco Authorised · Shepparton</small></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#contact" class="nav-cta"><i class="fa-solid fa-phone"></i> Book In</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-tag"><i class="fa-solid fa-bolt"></i> Workshop · 4 Campbell St</span>
+      <h1>Honest Mechanics in Shepparton Who'll <span class="accent-word">Stay Late</span> to Get You Back on the Road</h1>
+      <p class="lead">Paulo's Automotive is your Repco Authorised car service workshop on Campbell Street, Shepparton — looking after locals with straight-talking advice, quality repairs, and the kind of service that actually goes the extra mile.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Book Your Service <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="tel:0358211066" class="btn btn-ghost"><i class="fa-solid fa-phone"></i> Call (03) 5821 1066</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Need Help Today?</h3>
+      <a href="tel:0358211066" class="phone-display">(03) 5821 1066</a>
+      <p style="font-size:13px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.12em;font-family:'Barlow Condensed',sans-serif;font-weight:600">Direct line to the workshop</p>
+      <ul>
+        <li><i class="fa-solid fa-truck-medical"></i> Tow-ins welcome — give us a bell first</li>
+        <li><i class="fa-solid fa-shield-halved"></i> Nationwide Repco parts &amp; labour warranty</li>
+        <li><i class="fa-solid fa-handshake"></i> No surprises. Quote first, work after.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SELLING POINTS -->
+<section class="selling">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Why Locals Pick Us</div>
+      <h2>Workshop service the way it's supposed to be done.</h2>
+    </div>
+  </div>
+  <div class="sp-grid">
+    <div class="sp-item">
+      <div class="sp-icon"><i class="fa-solid fa-clock"></i></div>
+      <h3>We Stay Back When It Matters</h3>
+      <p>Our customers regularly mention us working late to finish a repair so they're not stranded. If we can get you back on the road today, we will.</p>
+    </div>
+    <div class="sp-item">
+      <div class="sp-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <h3>Repco Authorised, Locally Owned</h3>
+      <p>You get the backing of a national Repco network — including a nationwide warranty on parts and labour — without losing the friendly, personal service of an independent Shepparton workshop.</p>
+    </div>
+    <div class="sp-item">
+      <div class="sp-icon"><i class="fa-solid fa-comments"></i></div>
+      <h3>Straight Answers, No Surprises</h3>
+      <p>We explain what's wrong in plain English and ring before doing any extra work. You'll never get a mystery line item on your invoice.</p>
+    </div>
+    <div class="sp-item">
+      <div class="sp-icon"><i class="fa-solid fa-heart"></i></div>
+      <h3>We Get It — Car Trouble Is Stressful</h3>
+      <p>Whether you've just been towed in or you're worried about a strange noise, we'll listen, talk you through your options, and look after the vehicle properly. Reviewers tell us they walk out feeling genuinely understood.</p>
+    </div>
+  </div>
+</section>
+
+<div class="road-stripe"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="badge"><i class="fa-solid fa-certificate"></i> Repco Authorised</div>
+      <div class="big-mark">Paulo's<br><span>Automotive</span></div>
+    </div>
+    <div>
+      <div class="kicker" style="color:var(--secondary)">About The Workshop</div>
+      <h2>The Local Workshop That Treats Your Car Like Their Own</h2>
+      <p>Paulo's Automotive has built its reputation in Shepparton the old-fashioned way — by genuinely caring about the people who walk through the roller door. Whether it's a stressful breakdown, a tow truck arrival, or a routine logbook service, our team takes the time to explain what's going on and what your options are. Customers tell us we've stayed back late to finish a job, kept them in the loop when things felt overwhelming, and made them feel their vehicle was in safe hands. That's just how we like to do business.</p>
+      <div class="stats">
+        <div class="stat"><div class="num">20+</div><div class="lbl">Years Servicing Shepparton</div></div>
+        <div class="stat"><div class="num">100%</div><div class="lbl">Repco Authorised</div></div>
+        <div class="stat"><div class="num">5★</div><div class="lbl">Customer Rated</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-head">
+      <div>
+        <div class="kicker">What We Do</div>
+        <h2>Workshop Services for Every Vehicle, Every Driver.</h2>
+      </div>
+      <a href="tel:0358211066" class="btn btn-accent"><i class="fa-solid fa-phone"></i> Talk To A Mechanic</a>
+    </div>
+    <div class="svc-list">
+      <div class="svc-row">
+        <div class="svc-num">01</div>
+        <div class="svc-content"><h3>Logbook &amp; Routine Servicing</h3><p>Full logbook servicing that protects your new car warranty, carried out to manufacturer specifications. We use quality Repco-backed parts and fluids, and we'll always show you what we've done and why.</p></div>
+        <div class="svc-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-num">02</div>
+        <div class="svc-content"><h3>Breakdown &amp; Emergency Repairs</h3><p>Broken down on the side of the Goulburn Valley Highway or stuck at home with a car that won't start? Give us a ring — we've helped plenty of locals through stressful breakdowns and we'll get your assessment underway quickly.</p></div>
+        <div class="svc-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-num">03</div>
+        <div class="svc-content"><h3>Brakes, Suspension &amp; Steering</h3><p>From soft pedals and grinding noises to dodgy steering and worn shocks, we diagnose the problem properly before quoting. Safety repairs done right the first time, with no upselling on parts you don't need.</p></div>
+        <div class="svc-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-num">04</div>
+        <div class="svc-content"><h3>Diagnostics &amp; Auto Electrical</h3><p>Warning light on the dash and no idea what it means? We'll plug in, scan it properly, and give you a clear explanation of what's actually wrong rather than guessing.</p></div>
+        <div class="svc-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-num">05</div>
+        <div class="svc-content"><h3>Roadworthy Inspections &amp; Pre-Purchase Checks</h3><p>Selling, transferring rego, or thinking about buying second-hand around Shepparton? We'll go over the vehicle thoroughly and give you an honest report so you know exactly where you stand.</p></div>
+        <div class="svc-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-head">
+    <div>
+      <div class="kicker" style="color:var(--secondary)">Local Word Of Mouth</div>
+      <h2 style="color:var(--primary)">What Shepparton Drivers Say About Us</h2>
+    </div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <i class="fa-solid fa-quote-left quote-mark"></i>
+      <div class="test-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <blockquote>"After my vehicle breaking down and needing a tow truck — the team at Paulo's were helpful and understanding of my situation — taking my vehicle for assessment and repairs. Communication was excellent."</blockquote>
+      <div class="test-author">Kylie Michelle<small>Shepparton Local</small></div>
+    </div>
+    <div class="test-card">
+      <i class="fa-solid fa-quote-left quote-mark"></i>
+      <div class="test-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <blockquote>"I came here for my car service and couldn't be happier. The staff were super helpful, honest, and professional. The service was quick and smooth, and I felt my car was in very good hands. I will definitely be back."</blockquote>
+      <div class="test-author">Damien Léon<small>Verified Customer</small></div>
+    </div>
+    <div class="test-card">
+      <i class="fa-solid fa-quote-left quote-mark"></i>
+      <div class="test-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <blockquote>"I just gotta give a huge shoutout to the guys at Paulo's Auto for saving the day! They stayed super late to fix my car, and I really appreciate them going the extra mile. Thanks to their hard work."</blockquote>
+      <div class="test-author">Febin Poulose<small>Workshop Customer</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-head">
+    <div>
+      <div class="kicker">How It Works</div>
+      <h2>Four Steps. No Runaround.</h2>
+    </div>
+  </div>
+  <div class="process-grid">
+    <div class="proc-step"><span class="proc-num">1</span><h3>Give Us a Bell</h3><p>Ring (03) 5821 1066 or drop in to Campbell Street and tell us what's going on with your vehicle.</p></div>
+    <div class="proc-step"><span class="proc-num">2</span><h3>Honest Assessment</h3><p>We inspect the car, identify what actually needs doing, and explain it to you in plain language.</p></div>
+    <div class="proc-step"><span class="proc-num">3</span><h3>Up-Front Quote</h3><p>You get a clear quote before any work starts — no surprises and no pressure to add things you don't need.</p></div>
+    <div class="proc-step"><span class="proc-num">4</span><h3>Back on the Road</h3><p>We complete the work to Repco standards, talk you through what was done, and get you back behind the wheel.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-wrap">
+    <div class="kicker" style="color:var(--secondary)">Common Questions</div>
+    <h2 style="font-size:clamp(2rem,3.6vw,3rem);color:var(--primary)">Things Locals Ask Us Before They Book In</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q"><span>Will servicing my car at Paulo's affect my new car warranty?</span><span class="ico"><i class="fa-solid fa-plus"></i></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Not at all. As a Repco Authorised Service workshop, we follow manufacturer logbook requirements and use quality parts, so your new car warranty stays fully intact while you support a local Shepparton business.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Do you handle emergency breakdowns and tow-ins?</span><span class="ico"><i class="fa-solid fa-plus"></i></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Yes — we regularly take in vehicles that have been towed to us after breaking down. Give us a call as soon as you can so we know it's coming, and we'll fit the assessment in as quickly as possible.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Will I get a quote before you start work?</span><span class="ico"><i class="fa-solid fa-plus"></i></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Always. We assess the vehicle, ring you with a clear quote, and only proceed once you've given us the go-ahead. If we find something extra during the job, we'll stop and call you first.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Where are you located and do I need to book in?</span><span class="ico"><i class="fa-solid fa-plus"></i></span></button>
+        <div class="faq-a"><div class="faq-a-inner">You'll find us at 4 Campbell Street, Shepparton, just off the main drag. Booking ahead is best so we can get to your car promptly, but we'll always do our best to help out in a pinch — just give us a ring.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS / LOCATION -->
+<section class="hours-loc" id="hours">
+  <div class="hl-grid">
+    <div>
+      <div class="kicker">Hours &amp; Location</div>
+      <h2>Open Weekdays in the Heart of Shepparton</h2>
+      <ul class="hours-list">
+        <li><span class="day">Monday</span><span class="hrs">8:30 AM – 5:00 PM</span></li>
+        <li><span class="day">Tuesday</span><span class="hrs">8:30 AM – 5:00 PM</span></li>
+        <li><span class="day">Wednesday</span><span class="hrs">8:30 AM – 5:00 PM</span></li>
+        <li><span class="day">Thursday</span><span class="hrs">8:30 AM – 5:00 PM</span></li>
+        <li><span class="day">Friday</span><span class="hrs">8:30 AM – 5:00 PM</span></li>
+        <li class="closed"><span class="day">Saturday</span><span class="hrs">Closed</span></li>
+        <li class="closed"><span class="day">Sunday</span><span class="hrs">Closed</span></li>
+      </ul>
+      <div class="addr-block">
+        <h4><i class="fa-solid fa-location-dot"></i> Find The Workshop</h4>
+        <p>4 Campbell St, Shepparton VIC 3630, Australia</p>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps?q=4+Campbell+St+Shepparton+VIC+3630&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Paulo's Automotive Map"></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="road-stripe"></div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-head">
+    <div>
+      <div class="kicker" style="color:var(--secondary)">Get In Touch</div>
+      <h2>Book Your Car In With Paulo's</h2>
+    </div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>Talk to the Workshop</h3>
+      <p style="color:rgba(255,255,255,.75)">Quickest way to get sorted is a phone call — you'll usually get one of us straight away.</p>
+      <a href="tel:0358211066" class="big-phone">
+        <i class="fa-solid fa-phone-volume"></i>
+        <div><div class="lbl">Call Direct</div><div class="num">(03) 5821 1066</div></div>
+      </a>
+      <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:18px">
+        <i class="fa-solid fa-location-dot" style="color:var(--accent);font-size:18px;margin-top:4px;width:22px"></i>
+        <div><strong style="font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);display:block">Workshop</strong>4 Campbell St, Shepparton VIC 3630</div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:18px">
+        <i class="fa-solid fa-clock" style="color:var(--accent);font-size:18px;margin-top:4px;width:22px"></i>
+        <div><strong style="font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);display:block">Hours</strong>Mon–Fri · 8:30am – 5:00pm</div>
+      </div>
+      <div class="road-stripe-thin" style="margin-top:20px"></div>
+    </div>
+    <form class="contact-form" action="mailto:service@paulosautomotive.com.au" method="post" enctype="text/plain">
+      <h3>Send Us a Message</h3>
+      <p>Tell us what's going on with your vehicle and we'll come back to you.</p>
+      <div class="field"><label>Your Name</label><input type="text" name="name" required></div>
+      <div class="field"><label>Phone</label><input type="tel" name="phone" required></div>
+      <div class="field"><label>Email</label><input type="email" name="email" required></div>
+      <div class="field"><label>How Can We Help?</label><textarea name="message" placeholder="Logbook service, strange noise, breakdown, roadworthy..." required></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Send Enquiry <i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand">
+        <div class="brand-mark"><i class="fa-solid fa-wrench"></i></div>
+        <div class="brand-text">Paulo's Automotive</div>
+      </div>
+      <p style="font-size:14px;max-width:420px">Repco Authorised car service workshop in Shepparton. Honest mechanics, transparent quotes, emergency repairs and the kind of service that goes the extra mile.</p>
+    </div>
+    <div>
+      <h5>Workshop</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:0358211066"><i class="fa-solid fa-phone"></i> (03) 5821 1066</a></li>
+        <li><i class="fa-solid fa-location-dot"></i> 4 Campbell St, Shepparton</li>
+        <li><i class="fa-solid fa-clock"></i> Mon–Fri · 8:30–5:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">
+    <div>© 2026 Paulo's Automotive. All rights reserved.</div>
+    <div>Repco Authorised Service · Shepparton VIC</div>
+  </div>
+</footer>
+
+<script>
+// Mobile nav
+const ham = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+ham.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  const icon = ham.querySelector('i');
+  icon.classList.toggle('fa-bars');
+  icon.classList.toggle('fa-xmark');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  const icon = ham.querySelector('i');
+  icon.classList.add('fa-bars');
+  icon.classList.remove('fa-xmark');
+}));
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const ans = btn.nextElementSibling;
+    const open = item.classList.toggle('open');
+    if (open) {
+      ans.style.maxHeight = ans.scrollHeight + 'px';
+    } else {
+      ans.style.maxHeight = '0px';
+    }
+  });
+});
+</script>
+</body>
+</html>
